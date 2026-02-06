@@ -1,0 +1,5 @@
+include README.md
+include LICENSE
+include requirements.txt
+recursive-include attached_assets *.yaml *.yml *.json
+recursive-include *.md

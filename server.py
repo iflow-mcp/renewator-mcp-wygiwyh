@@ -29,7 +29,20 @@ def get_auth_header() -> str:
         return base64.b64encode(f"{api_username}:{api_password}".encode()).decode()
     return ""
 
-with open("attached_assets/WYGIWYH API (1)_1759581638933.yaml", "r", encoding="utf-8") as f:
+def get_openapi_spec_path():
+    """Get the path to the OpenAPI spec file."""
+    # Try multiple possible locations
+    possible_paths = [
+        os.path.join(os.path.dirname(__file__), "attached_assets", "WYGIWYH API (1)_1759581638933.yaml"),
+        os.path.join(os.path.dirname(__file__), "attached_assets", "WYGIWYH API.yaml"),
+        "attached_assets/WYGIWYH API (1)_1759581638933.yaml",
+    ]
+    for path in possible_paths:
+        if os.path.exists(path):
+            return path
+    raise FileNotFoundError("OpenAPI spec file not found")
+
+with open(get_openapi_spec_path(), "r", encoding="utf-8") as f:
     openapi_spec = yaml.safe_load(f)
 
 app = Server("wygiwyh-api-server")
